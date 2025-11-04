@@ -1,0 +1,6 @@
+numpy 
+opencv
+flask
+onnxruntime
+ultralytics
+python-dotenv
