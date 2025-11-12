@@ -1,8 +1,10 @@
 from SPARQLWrapper import SPARQLWrapper, JSON, POST, DIGEST, BASIC
-from rdflib import Graph, URIRef, Literal, Namespace
 import random
+from rdflib import Graph, Namespace, URIRef, Literal, RDF, XSD
+from datetime import datetime
 
 class FusekiClient:
+    n_observations = 0
     def __init__(self, endpoint_url, dataset_name, username=None, password=None):
         """
         Initialiser le client Fuseki
@@ -102,18 +104,40 @@ class FusekiClient:
             return False
 
     @staticmethod
-    def detections_to_rdf(detections, dataset_uri="http://example.org/detection/"):
-        """Convert detections to RDF format"""
+    def detections_to_rdf(detections, url="", dataset_uri="http://example.org/detection/"):
+        """
+        Convert YOLO detections to RDF aligned with detection ontology.
+        Each image becomes an Observation; each detected object is typed
+        according to its YOLO class (e.g., :person, :car, etc.).
+        """
+        FusekiClient.n_observations += 1
         g = Graph()
         DET = Namespace(dataset_uri)
+
+        # Generate timestamp automatically
+        timestamp = datetime.utcnow().isoformat()
+
+        # Create Observation individual
+        obs_id = timestamp.replace(":", "_").replace(".", "_")
+        obs_uri = URIRef(f"{dataset_uri}observation_{obs_id}")
+        g.add((obs_uri, RDF.type, DET.Observation))
+        g.add((obs_uri, DET.timestamp, Literal(timestamp, datatype=XSD.dateTime)))
+        g.add((obs_uri, DET.url, Literal(url)))
+
+        # Create Object individuals linked to this Observation
         for i, det in enumerate(detections):
-            obj_uri = URIRef(f"{DET}{i}")
-            g.add((obj_uri, DET.class_name, Literal(det["class_name"])))
-            g.add((obj_uri, DET.class_id, Literal(det["class_id"])))
-            g.add((obj_uri, DET.confidence, Literal(det["confidence"])))
-            bbox = det["bounding_box"]
-            g.add((obj_uri, DET.x1, Literal(bbox["x1"])))
-            g.add((obj_uri, DET.y1, Literal(bbox["y1"])))
-            g.add((obj_uri, DET.x2, Literal(bbox["x2"])))
-            g.add((obj_uri, DET.y2, Literal(bbox["y2"])))
+            class_name = det["class_name"].strip().replace(" ", "_")
+            obj_uri = URIRef(f"{dataset_uri}object_{i}")
+
+            # Object is an instance of its semantic class
+            class_uri = URIRef(f"{dataset_uri}{class_name}")
+
+            g.add((obj_uri, RDF.type, class_uri))
+            g.add((obj_uri, DET.class_name, Literal(class_name)))
+            g.add((obj_uri, DET.x_start, Literal(det["bounding_box"]["x1"], datatype=XSD.float)))
+            g.add((obj_uri, DET.y_start, Literal(det["bounding_box"]["y1"], datatype=XSD.float)))
+
+            # Link Observation → Object
+            g.add((obs_uri, DET.contains, obj_uri))
+
         return g.serialize(format="turtle")

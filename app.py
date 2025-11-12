@@ -35,12 +35,12 @@ def predict():
     """Endpoint to handle image upload and return detections."""
     if "image" not in request.files:
         return jsonify({"error": "No image provided"}), 400
-    iou = request.form.get("iou", default=0.25, type=float)
-    conf = request.form.get("conf", default=0.25, type=float)
+    iou = request.form.get("iou", default=0.5, type=float)
+    conf = request.form.get("conf", default=0.5, type=float)
     img = request.files["image"].read()
     img = decode_image(img)
     height, width = img.shape[:2]
-    results = model.predict(source=img, iou=iou, conf=conf)
+    results = model.predict(source=img, iou=iou, conf=conf , save=True)
     boxes = results[0].boxes
     detections = []
     # Parse detections

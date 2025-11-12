@@ -1,0 +1,516 @@
+@prefix : <http://example.org/detection/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/detection/> .
+
+<http://example.org/detection/> rdf:type owl:Ontology ;
+                                 rdfs:comment "Ontology grouping YOLOv8 (COCO) 80 classes into semantic superclasses for reasoning and knowledge graph integration." .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/detection/contains
+:contains rdf:type owl:ObjectProperty ;
+          rdfs:domain :Observation ;
+          rdfs:range :Object .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/detection/class_name
+:class_name rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Object ;
+            rdfs:range xsd:string .
+
+
+###  http://example.org/detection/timestamp
+:timestamp rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Observation ;
+           rdfs:range xsd:dateTime .
+
+
+###  http://example.org/detection/url
+:url rdf:type owl:DatatypeProperty ;
+     rdfs:domain :Observation ;
+     rdfs:range xsd:string .
+
+
+###  http://example.org/detection/x_start
+:x_start rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Object ;
+         rdfs:range xsd:float .
+
+
+###  http://example.org/detection/y_start
+:y_start rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Object ;
+         rdfs:range xsd:float .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/detection/Animal
+:Animal rdf:type owl:Class ;
+        rdfs:subClassOf :LivingBeing ;
+        rdfs:label "Animal" .
+
+
+###  http://example.org/detection/ElectronicDevice
+:ElectronicDevice rdf:type owl:Class ;
+                  rdfs:subClassOf :Object ;
+                  rdfs:label "Electronic Device" .
+
+
+###  http://example.org/detection/Food
+:Food rdf:type owl:Class ;
+      rdfs:subClassOf :Object ;
+      rdfs:label "Food" .
+
+
+###  http://example.org/detection/HouseholdObject
+:HouseholdObject rdf:type owl:Class ;
+                 rdfs:subClassOf :Object ;
+                 rdfs:label "Household Object" .
+
+
+###  http://example.org/detection/Infrastructure
+:Infrastructure rdf:type owl:Class ;
+                rdfs:subClassOf :Object ;
+                rdfs:label "Infrastructure" .
+
+
+###  http://example.org/detection/LivingBeing
+:LivingBeing rdf:type owl:Class ;
+             rdfs:subClassOf :Object ;
+             rdfs:label "Living Being" .
+
+
+###  http://example.org/detection/Object
+:Object rdf:type owl:Class .
+
+
+###  http://example.org/detection/Observation
+:Observation rdf:type owl:Class .
+
+
+###  http://example.org/detection/Person
+:Person rdf:type owl:Class ;
+        rdfs:subClassOf :LivingBeing ;
+        rdfs:label "Person" .
+
+
+###  http://example.org/detection/SportEquipment
+:SportEquipment rdf:type owl:Class ;
+                rdfs:subClassOf :Object ;
+                rdfs:label "Sport Equipment" .
+
+
+###  http://example.org/detection/Vehicle
+:Vehicle rdf:type owl:Class ;
+         rdfs:subClassOf :Object ;
+         rdfs:label "Vehicle" .
+
+
+###  http://example.org/detection/aeroplane
+:aeroplane rdf:type owl:Class ;
+           rdfs:subClassOf :Vehicle .
+
+
+###  http://example.org/detection/apple
+:apple rdf:type owl:Class ;
+       rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/banana
+:banana rdf:type owl:Class ;
+        rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/baseball_bat
+:baseball_bat rdf:type owl:Class ;
+              rdfs:subClassOf :SportEquipment .
+
+
+###  http://example.org/detection/baseball_glove
+:baseball_glove rdf:type owl:Class ;
+                rdfs:subClassOf :SportEquipment .
+
+
+###  http://example.org/detection/bear
+:bear rdf:type owl:Class ;
+      rdfs:subClassOf :Animal .
+
+
+###  http://example.org/detection/bed
+:bed rdf:type owl:Class ;
+     rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/bench
+:bench rdf:type owl:Class ;
+       rdfs:subClassOf :Infrastructure .
+
+
+###  http://example.org/detection/bicycle
+:bicycle rdf:type owl:Class ;
+         rdfs:subClassOf :Vehicle .
+
+
+###  http://example.org/detection/bird
+:bird rdf:type owl:Class ;
+      rdfs:subClassOf :Animal .
+
+
+###  http://example.org/detection/boat
+:boat rdf:type owl:Class ;
+      rdfs:subClassOf :Vehicle .
+
+
+###  http://example.org/detection/book
+:book rdf:type owl:Class ;
+      rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/bottle
+:bottle rdf:type owl:Class ;
+        rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/bowl
+:bowl rdf:type owl:Class ;
+      rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/broccoli
+:broccoli rdf:type owl:Class ;
+          rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/bus
+:bus rdf:type owl:Class ;
+     rdfs:subClassOf :Vehicle .
+
+
+###  http://example.org/detection/cake
+:cake rdf:type owl:Class ;
+      rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/car
+:car rdf:type owl:Class ;
+     rdfs:subClassOf :Vehicle .
+
+
+###  http://example.org/detection/carrot
+:carrot rdf:type owl:Class ;
+        rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/cat
+:cat rdf:type owl:Class ;
+     rdfs:subClassOf :Animal .
+
+
+###  http://example.org/detection/cell_phone
+:cell_phone rdf:type owl:Class ;
+            rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/chair
+:chair rdf:type owl:Class ;
+       rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/clock
+:clock rdf:type owl:Class ;
+       rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/cow
+:cow rdf:type owl:Class ;
+     rdfs:subClassOf :Animal .
+
+
+###  http://example.org/detection/cup
+:cup rdf:type owl:Class ;
+     rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/diningtable
+:diningtable rdf:type owl:Class ;
+             rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/dog
+:dog rdf:type owl:Class ;
+     rdfs:subClassOf :Animal .
+
+
+###  http://example.org/detection/donut
+:donut rdf:type owl:Class ;
+       rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/elephant
+:elephant rdf:type owl:Class ;
+          rdfs:subClassOf :Animal .
+
+
+###  http://example.org/detection/fire_hydrant
+:fire_hydrant rdf:type owl:Class ;
+              rdfs:subClassOf :Infrastructure .
+
+
+###  http://example.org/detection/fork
+:fork rdf:type owl:Class ;
+      rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/frisbee
+:frisbee rdf:type owl:Class ;
+         rdfs:subClassOf :SportEquipment .
+
+
+###  http://example.org/detection/giraffe
+:giraffe rdf:type owl:Class ;
+         rdfs:subClassOf :Animal .
+
+
+###  http://example.org/detection/hair_drier
+:hair_drier rdf:type owl:Class ;
+            rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/horse
+:horse rdf:type owl:Class ;
+       rdfs:subClassOf :Animal .
+
+
+###  http://example.org/detection/hot_dog
+:hot_dog rdf:type owl:Class ;
+         rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/keyboard
+:keyboard rdf:type owl:Class ;
+          rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/kite
+:kite rdf:type owl:Class ;
+      rdfs:subClassOf :SportEquipment .
+
+
+###  http://example.org/detection/knife
+:knife rdf:type owl:Class ;
+       rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/laptop
+:laptop rdf:type owl:Class ;
+        rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/microwave
+:microwave rdf:type owl:Class ;
+           rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/motorbike
+:motorbike rdf:type owl:Class ;
+           rdfs:subClassOf :Vehicle .
+
+
+###  http://example.org/detection/mouse
+:mouse rdf:type owl:Class ;
+       rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/orange
+:orange rdf:type owl:Class ;
+        rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/oven
+:oven rdf:type owl:Class ;
+      rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/parking_meter
+:parking_meter rdf:type owl:Class ;
+               rdfs:subClassOf :Infrastructure .
+
+
+###  http://example.org/detection/person
+:person rdf:type owl:Class ;
+        rdfs:subClassOf :Person .
+
+
+###  http://example.org/detection/pizza
+:pizza rdf:type owl:Class ;
+       rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/pottedplant
+:pottedplant rdf:type owl:Class ;
+             rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/refrigerator
+:refrigerator rdf:type owl:Class ;
+              rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/remote
+:remote rdf:type owl:Class ;
+        rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/sandwich
+:sandwich rdf:type owl:Class ;
+          rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/scissors
+:scissors rdf:type owl:Class ;
+          rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/sheep
+:sheep rdf:type owl:Class ;
+       rdfs:subClassOf :Animal .
+
+
+###  http://example.org/detection/sink
+:sink rdf:type owl:Class ;
+      rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/skateboard
+:skateboard rdf:type owl:Class ;
+            rdfs:subClassOf :SportEquipment .
+
+
+###  http://example.org/detection/skis
+:skis rdf:type owl:Class ;
+      rdfs:subClassOf :SportEquipment .
+
+
+###  http://example.org/detection/snowboard
+:snowboard rdf:type owl:Class ;
+           rdfs:subClassOf :SportEquipment .
+
+
+###  http://example.org/detection/sofa
+:sofa rdf:type owl:Class ;
+      rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/spoon
+:spoon rdf:type owl:Class ;
+       rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/sports_ball
+:sports_ball rdf:type owl:Class ;
+             rdfs:subClassOf :SportEquipment .
+
+
+###  http://example.org/detection/stop_sign
+:stop_sign rdf:type owl:Class ;
+           rdfs:subClassOf :Infrastructure .
+
+
+###  http://example.org/detection/surfboard
+:surfboard rdf:type owl:Class ;
+           rdfs:subClassOf :SportEquipment .
+
+
+###  http://example.org/detection/teddy_bear
+:teddy_bear rdf:type owl:Class ;
+            rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/tennis_racket
+:tennis_racket rdf:type owl:Class ;
+               rdfs:subClassOf :SportEquipment .
+
+
+###  http://example.org/detection/toaster
+:toaster rdf:type owl:Class ;
+         rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/toilet
+:toilet rdf:type owl:Class ;
+        rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/toothbrush
+:toothbrush rdf:type owl:Class ;
+            rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/traffic_light
+:traffic_light rdf:type owl:Class ;
+               rdfs:subClassOf :Infrastructure .
+
+
+###  http://example.org/detection/train
+:train rdf:type owl:Class ;
+       rdfs:subClassOf :Vehicle .
+
+
+###  http://example.org/detection/truck
+:truck rdf:type owl:Class ;
+       rdfs:subClassOf :Vehicle .
+
+
+###  http://example.org/detection/tvmonitor
+:tvmonitor rdf:type owl:Class ;
+           rdfs:subClassOf :ElectronicDevice .
+
+
+###  http://example.org/detection/vase
+:vase rdf:type owl:Class ;
+      rdfs:subClassOf :HouseholdObject .
+
+
+###  http://example.org/detection/wine_glass
+:wine_glass rdf:type owl:Class ;
+            rdfs:subClassOf :Food .
+
+
+###  http://example.org/detection/zebra
+:zebra rdf:type owl:Class ;
+       rdfs:subClassOf :Animal .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/detection/object_0
+:object_0 rdf:type owl:NamedIndividual ,
+                   :person ;
+          :class_name "person" ;
+          :x_start "796.76575"^^xsd:float ;
+          :y_start "47.66693"^^xsd:float .
+
+
+###  http://example.org/detection/observation_2025_11_05T12_04_41_757589
+:observation_2025_11_05T12_04_41_757589 rdf:type owl:NamedIndividual ,
+                                                 :Observation ;
+                                        :contains :object_0 ;
+                                        :timestamp "2025-11-05T12:04:41.757589"^^xsd:dateTime ;
+                                        :url "" .
+
+
